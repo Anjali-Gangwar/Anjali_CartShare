@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CartShare - Collaborative Shopping Cart</title>
+  <link href="https://jsdelivr.net" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark bg-primary shadow-sm no-print">
+    <div class="container">
+      <span class="navbar-brand fw-bold">🛒 CartShare</span>
+      <div id="roomHeaderInfo" class="d-none text-white small">
+        Room: <span id="displayRoomCode" class="badge bg-warning text-dark"></span> |
+        User: <span id="displayUserName" class="fw-semibold"></span>
+        <button id="leaveRoomBtn" class="btn btn-sm btn-outline-light ms-2">Leave</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Login / Room Join Screen -->
+  <div id="joinSection" class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-md-5">
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-4">
+            <h4 class="card-title text-center fw-bold mb-2">Join or Create a Room</h4>
+            <p class="text-muted text-center small mb-4">Collaborate in real-time across browser tabs</p>
+            <form id="joinForm">
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Your Name</label>
+                <input type="text" id="userNameInput" class="form-control" placeholder="e.g., Anjali" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Room Code</label>
+                <div class="input-group">
+                  <input type="text" id="roomCodeInput" class="form-control text-uppercase" placeholder="e.g., DORM101" required />
+                  <button type="button" id="generateCodeBtn" class="btn btn-outline-secondary">Generate</button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary w-100 fw-semibold">Enter Shopping Room</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div id="workspaceSection" class="container my-4 d-none">
+    
+    <!-- Free Delivery Progress Bar -->
+    <div class="card shadow-sm border-0 mb-4 no-print">
+      <div class="card-body">
+        <div class="d-flex justify-content-between mb-1">
+          <span class="fw-semibold">Free Shipping Threshold ($75.00)</span>
+          <span id="thresholdText" class="fw-bold text-primary">$0.00 / $75.00</span>
+        </div>
+        <div class="progress" style="height: 12px;">
+          <div id="thresholdProgress" class="progress-bar bg-success" role="progressbar" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Left Column: Add Item & Shared Cart -->
+      <div class="col-lg-8">
+        <!-- Add Item Form -->
+        <div class="card shadow-sm border-0 mb-4 no-print">
+          <div class="card-body">
+            <h5 class="card-title fw-bold mb-3">Add Item to Shared Cart</h5>
+            <form id="addItemForm" class="row g-2">
+              <div class="col-sm-5">
+                <input type="text" id="itemName" class="form-control" placeholder="Item Name (e.g., Milk)" required />
+              </div>
+              <div class="col-sm-3">
+                <input type="number" id="itemPrice" class="form-control" placeholder="Price ($)" step="0.01" min="0.1" required />
+              </div>
+              <div class="col-sm-2">
+                <input type="number" id="itemQty" class="form-control" placeholder="Qty" value="1" min="1" required />
+              </div>
+              <div class="col-sm-2">
+                <button type="submit" class="btn btn-success w-100 fw-semibold">Add</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Printable Receipt & Cart Table -->
+        <div id="printableArea" class="card shadow-sm border-0">
+          <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+            <div>
+              <h5 class="mb-0 fw-bold">Shared Cart Receipt</h5>
+              <small class="text-muted">Room: <span id="receiptRoomCode"></span> | Date: <span id="receiptDate"></span></small>
+            </div>
+            <button onclick="window.print()" class="btn btn-outline-dark btn-sm no-print">🖨️ Print Receipt</button>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Item</th>
+                    <th>Added By</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                    <th class="no-print">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="cartTableBody">
+                  <tr><td colspan="6" class="text-center text-muted py-4">Cart is empty. Add items above!</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card-footer bg-white d-flex justify-content-between align-items-center py-3">
+            <span class="text-muted small">Audit-ready group summary</span>
+            <h5 class="mb-0 fw-bold">Total: $<span id="cartTotal">0.00</span></h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Real-Time Activity Log -->
+      <div class="col-lg-4 no-print">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">Live Activity Log</h5>
+          </div>
+          <div class="card-body activity-feed" id="activityLogList">
+            <p class="text-muted small">No activity yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
